@@ -22,3 +22,7 @@ clf = KNeighborsClassifier(n_neighbors=3)
 clf.fit(X_train, y_train)
 
 print("模型訓練完成！")
+
+# 5. 評估準確度 (簡報第 23 頁內容)
+acc = clf.score(X_test, y_test)
+print(f"模型準確度: {acc:.2f}")
