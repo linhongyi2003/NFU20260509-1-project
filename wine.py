@@ -1,6 +1,8 @@
 from sklearn.datasets import load_wine
 import pandas as pd
 from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
 from sklearn.neighbors import KNeighborsClassifier
 
 # 1. 載入資料集
@@ -12,17 +14,19 @@ df['target'] = wine.target
 X = df[['alcohol', 'proline']]
 y = df['target']
 
-# 3. 切分訓練集與測試集 (簡報第 22 頁內容)
+# 3. 切分訓練集與測試集 (這裡依簡報調整參數：test_size=0.25, random_state=4)
 X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
+    X, y, test_size=0.25, random_state=4
 )
 
-# 4. 建立模型並訓練
-clf = KNeighborsClassifier(n_neighbors=3)
-clf.fit(X_train, y_train)
+# 4. 建立包含標準化的 Pipeline 模型 (第 27 頁核心優化)
+knn_ss = make_pipeline(
+    StandardScaler(),
+    KNeighborsClassifier(n_neighbors=5)
+)
 
-print("模型訓練完成！")
+# 5. 訓練與評估
+knn_ss.fit(X_train, y_train)
+acc = knn_ss.score(X_test, y_test)
 
-# 5. 評估準確度 (簡報第 23 頁內容)
-acc = clf.score(X_test, y_test)
-print(f"模型準確度: {acc:.2f}")
+print("Accuracy after scaling:", acc)
